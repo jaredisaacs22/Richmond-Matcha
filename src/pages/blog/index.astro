@@ -1,0 +1,66 @@
+---
+// src/pages/blog/index.astro
+import Base from '../../layouts/Base.astro';
+
+const posts = [
+  {
+    slug: 'pandan-matcha-guide',
+    title: "What Is Pandan Matcha? Richmond's Most Unique Green Drink Explained",
+    date: 'April 2025',
+    excerpt: "You've seen it on Afterglow's menu. Here's what pandan actually is, where it comes from, and why it pairs so well with matcha.",
+    tag: 'Ingredient Guide',
+  },
+  {
+    slug: 'best-matcha-lemonade-richmond',
+    title: 'The Best Matcha Lemonade in Richmond, VA — And How to Order It',
+    date: 'March 2025',
+    excerpt: "Grit Coffee's matcha lemonade has a cult following. Here's the story behind it and how to get the best version.",
+    tag: 'Drink Guide',
+  },
+  {
+    slug: 'scott-addition-coffee-guide',
+    title: "Scott's Addition Coffee Guide: The Best Spots for Matcha",
+    date: 'February 2025',
+    excerpt: "Scott's Addition is Richmond's densest coffee neighborhood. Here's how to navigate it for the best matcha.",
+    tag: 'Neighborhood Guide',
+  },
+];
+---
+<Base
+  title="RVA Matcha Blog — Guides, Reviews & Richmond Coffee News"
+  description="The RVA Matcha blog covers ingredient guides, neighborhood coffee guides, and ordering tips for Richmond, VA's best matcha drinks."
+>
+  <div class="blog-page">
+    <div class="blog-header">
+      <p class="section-label">From the blog</p>
+      <h1 class="section-title">Guides & Stories</h1>
+    </div>
+    <div class="blog-grid">
+      {posts.map(post => (
+        <a href={`/blog/${post.slug}`} class="blog-card">
+          <div class="blog-card-visual"></div>
+          <div class="blog-card-body">
+            <span class="blog-tag">{post.tag}</span>
+            <h2 class="blog-title">{post.title}</h2>
+            <p class="blog-excerpt">{post.excerpt}</p>
+            <p class="blog-date">{post.date}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .blog-page { max-width:1100px; margin:0 auto; padding:4rem 2rem 6rem; }
+  .blog-header { margin-bottom:3rem; }
+  .blog-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.5rem; }
+  .blog-card { display:flex; flex-direction:column; background:var(--warm-white); border-radius:14px; overflow:hidden; box-shadow:0 1px 10px rgba(45,45,45,.07); border:1px solid rgba(45,45,45,.04); text-decoration:none; color:inherit; transition:box-shadow .3s,transform .3s; }
+  .blog-card:hover { box-shadow:0 6px 24px rgba(45,45,45,.12); transform:translateY(-2px); }
+  .blog-card-visual { height:140px; background:linear-gradient(135deg,var(--matcha-pale),var(--blush)); }
+  .blog-card-body { padding:1.5rem; flex:1; display:flex; flex-direction:column; gap:.5rem; }
+  .blog-tag { font-size:.58rem; letter-spacing:.2em; text-transform:uppercase; color:var(--aqua-deep); font-weight:500; }
+  .blog-title { font-family:var(--font-serif); font-weight:400; font-size:1.2rem; color:var(--charcoal); line-height:1.3; }
+  .blog-excerpt { font-size:.82rem; color:var(--charcoal-light); font-weight:300; line-height:1.6; flex:1; }
+  .blog-date { font-size:.65rem; color:rgba(45,45,45,.4); font-weight:300; margin-top:.3rem; }
+</style>

@@ -1,0 +1,115 @@
+---
+// src/pages/best-matcha-richmond.astro
+// SEO-targeted listicle: "best matcha latte Richmond VA"
+import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { shops } from '../content/shops.js';
+
+const ranked = [...shops].sort((a,b) => b.rating - a.rating);
+const updated = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+---
+<Base
+  title="Best Matcha Latte in Richmond VA (2025 Guide) — RVA Matcha"
+  description="The definitive guide to the best matcha latte in Richmond, Virginia. We ranked 8 coffee shops by taste, quality, and value — with menus and insider tips."
+>
+  <div class="bestof-page">
+    <header class="bestof-header">
+      <p class="section-label">Ranked & Reviewed</p>
+      <h1 class="bestof-title">Best Matcha Latte<br>in <em>Richmond, VA</em></h1>
+      <p class="bestof-sub">We visited every matcha-serving coffee shop in Richmond and ranked them by taste, quality, and ordering experience. Last updated {updated}.</p>
+    </header>
+
+    <AdSlot />
+
+    <div class="bestof-body">
+      <p class="bestof-intro">Richmond's coffee scene has quietly become one of the best in the Mid-Atlantic — and the matcha game has kept pace. Here's where to go.</p>
+
+      {ranked.map((shop, i) => (
+        <div class="rank-row">
+          <div class="rank-num">#{i + 1}</div>
+          <div class="rank-content">
+            <div class="rank-header">
+              <div>
+                <h2 class="rank-name">
+                  <a href={`/shops/${shop.slug}`}>{shop.name}</a>
+                </h2>
+                <p class="rank-neighborhood">{shop.neighborhood} · {shop.address}</p>
+              </div>
+              <div class="rank-score">{shop.rating}</div>
+            </div>
+            <p class="rank-overview">{shop.overview}</p>
+            <div class="rank-must">
+              <span class="rank-must-label">Order this:</span>
+              <span class="rank-must-text">{shop.mustTry}</span>
+            </div>
+            <div class="rank-tags">
+              {shop.tags.map(t => <span class={`tag${t.highlight ? ' hl' : ''}`}>{t.label}</span>)}
+            </div>
+            <a href={`/shops/${shop.slug}`} class="rank-link">Full review →</a>
+          </div>
+        </div>
+      ))}
+
+      <AdSlot />
+
+      <section class="bestof-faq">
+        <h2 class="faq-title">Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h3 class="faq-q">What is the best matcha in Richmond, VA?</h3>
+          <p class="faq-a">Afterglow Coffee Cooperative in Scott's Addition consistently earns the top spot for its Pandan Matcha Latte, made with Spirit Tea matcha from Chicago. Keffiyeh Cafe on the South Side is a close second for its Ube Matcha.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q">Where can I get a matcha lemonade in Richmond?</h3>
+          <p class="faq-a">Grit Coffee in Scott's Addition is the go-to for matcha lemonade in RVA. It's earthy, bright, and not oversweetened — the best version of this drink in the city.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q">Which Richmond coffee shops use the highest quality matcha?</h3>
+          <p class="faq-a">Afterglow sources from Spirit Tea in Chicago (ceremonial grade). Sefton and Ironclad both use natural ingredients without artificial syrups. All eight shops on this list use real matcha powder, not matcha blends.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q">Are there matcha shops in Scott's Addition, Richmond?</h3>
+          <p class="faq-a">Yes — Afterglow Coffee Cooperative and Grit Coffee are both in Scott's Addition and both serve excellent matcha. Blanchard's on nearby Broad St. is also worth adding to your route.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .bestof-page { max-width:800px; margin:0 auto; padding:4rem 2rem 6rem; }
+  .bestof-header { margin-bottom:2.5rem; text-align:center; }
+  .bestof-title { font-family:var(--font-serif); font-weight:300; font-size:clamp(2.5rem,6vw,4.5rem); line-height:1.05; color:var(--charcoal); margin-bottom:.6rem; }
+  .bestof-title em { font-style:italic; color:var(--matcha); }
+  .bestof-sub { font-size:.88rem; color:var(--charcoal-light); font-weight:300; max-width:520px; margin:0 auto; }
+  .bestof-body { }
+  .bestof-intro { font-size:.95rem; color:var(--charcoal-light); font-weight:300; line-height:1.75; margin-bottom:2.5rem; }
+
+  .rank-row { display:flex; gap:1.5rem; padding:2rem 0; border-bottom:1px solid rgba(45,45,45,.07); }
+  .rank-num { font-family:var(--font-serif); font-size:3rem; font-weight:300; color:var(--aqua-pink); line-height:1; flex-shrink:0; width:3rem; }
+  .rank-content { flex:1; }
+  .rank-header { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:.6rem; }
+  .rank-name { font-family:var(--font-serif); font-weight:400; font-size:1.5rem; color:var(--charcoal); line-height:1.2; }
+  .rank-name a { color:inherit; text-decoration:none; transition:color .2s; }
+  .rank-name a:hover { color:var(--matcha); }
+  .rank-neighborhood { font-size:.72rem; color:var(--charcoal-light); font-weight:300; margin-top:.2rem; }
+  .rank-score { font-family:var(--font-serif); font-size:2rem; font-weight:300; color:var(--matcha); flex-shrink:0; }
+  .rank-overview { font-size:.86rem; color:var(--charcoal-light); line-height:1.7; font-weight:300; margin-bottom:.8rem; }
+  .rank-must { display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.7rem; font-size:.82rem; }
+  .rank-must-label { font-weight:500; color:var(--charcoal); }
+  .rank-must-text { color:var(--charcoal-light); font-style:italic; font-weight:300; }
+  .rank-tags { display:flex; flex-wrap:wrap; gap:.3rem; margin-bottom:.7rem; }
+  .rank-link { font-size:.65rem; letter-spacing:.12em; text-transform:uppercase; color:var(--matcha); text-decoration:none; font-weight:500; }
+  .rank-link:hover { text-decoration:underline; }
+
+  .bestof-faq { margin-top:3rem; padding-top:2rem; border-top:1px solid rgba(45,45,45,.07); }
+  .faq-title { font-family:var(--font-serif); font-weight:400; font-size:1.8rem; color:var(--charcoal); margin-bottom:1.5rem; }
+  .faq-item { margin-bottom:1.5rem; }
+  .faq-q { font-size:.95rem; font-weight:500; color:var(--charcoal); margin-bottom:.4rem; }
+  .faq-a { font-size:.88rem; color:var(--charcoal-light); font-weight:300; line-height:1.7; }
+
+  @media(max-width:600px) {
+    .rank-row { flex-direction:column; gap:.8rem; }
+    .rank-num { font-size:2rem; }
+    .rank-header { flex-direction:column; }
+  }
+</style>

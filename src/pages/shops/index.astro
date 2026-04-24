@@ -1,0 +1,64 @@
+---
+// src/pages/shops/index.astro
+import Base from '../../layouts/Base.astro';
+import { shops } from '../../content/shops.js';
+
+const sorted = [...shops].sort((a,b) => b.rating - a.rating);
+---
+<Base
+  title="All Matcha Shops in Richmond VA — RVA Matcha Guide"
+  description="Browse all 8 coffee shops in Richmond, VA serving great matcha. Sorted by rating with menus, addresses, and insider tips."
+>
+  <div class="shops-page">
+    <div class="shops-header">
+      <p class="section-label">Every spot, ranked</p>
+      <h1 class="section-title">All Shops</h1>
+    </div>
+
+    <div class="shops-grid">
+      {sorted.map((shop, i) => (
+        <a href={`/shops/${shop.slug}`} class="shop-tile">
+          <div class={`shop-tile-visual ${shop.grad}`}>
+            <span class="shop-tile-num">{String(i+1).padStart(2,'0')}</span>
+          </div>
+          <div class="shop-tile-body">
+            <p class="shop-tile-neighborhood">{shop.neighborhood}</p>
+            <h2 class="shop-tile-name">{shop.name}</h2>
+            <p class="shop-tile-address">{shop.address}</p>
+            <div class="shop-tile-rating">
+              <span class="shop-tile-score">{shop.rating}</span>
+              <div class="rating-bar">
+                {[1,2,3,4,5].map(p => (
+                  <span class={`rating-pip ${p <= shop.ratingFull ? 'filled' : p === shop.ratingFull+1 && shop.ratingHalf ? 'half' : ''}`}></span>
+                ))}
+              </div>
+            </div>
+            <div class="shop-tile-tags">
+              {shop.tags.map(t => <span class={`tag${t.highlight ? ' hl' : ''}`}>{t.label}</span>)}
+            </div>
+            <p class="shop-tile-must">Try: <em>{shop.mustTry}</em></p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .shops-page { max-width:1100px; margin:0 auto; padding:4rem 2rem 6rem; }
+  .shops-header { margin-bottom:3rem; }
+  .shops-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.5rem; }
+  .shop-tile { display:flex; flex-direction:column; background:var(--warm-white); border-radius:14px; overflow:hidden; box-shadow:0 1px 10px rgba(45,45,45,.07); border:1px solid rgba(45,45,45,.04); text-decoration:none; color:inherit; transition:box-shadow .3s,transform .3s; }
+  .shop-tile:hover { box-shadow:0 6px 24px rgba(45,45,45,.12); transform:translateY(-2px); }
+  .shop-tile-visual { height:120px; position:relative; }
+  .shop-tile-num { font-family:var(--font-serif); font-size:4rem; font-weight:300; color:rgba(45,45,45,.08); position:absolute; bottom:.5rem; right:1rem; line-height:1; }
+  .shop-tile-body { padding:1.4rem 1.5rem; flex:1; display:flex; flex-direction:column; gap:.4rem; }
+  .shop-tile-neighborhood { font-size:.58rem; letter-spacing:.28em; text-transform:uppercase; color:var(--aqua-deep); font-weight:500; }
+  .shop-tile-name { font-family:var(--font-serif); font-weight:400; font-size:1.3rem; color:var(--charcoal); line-height:1.2; }
+  .shop-tile-address { font-size:.72rem; color:var(--charcoal-light); font-weight:300; }
+  .shop-tile-rating { display:flex; align-items:center; gap:.5rem; }
+  .shop-tile-score { font-size:.8rem; font-weight:500; color:var(--charcoal); }
+  .shop-tile-tags { display:flex; flex-wrap:wrap; gap:.3rem; margin:.2rem 0; }
+  .shop-tile-must { font-size:.75rem; color:var(--charcoal-light); font-weight:300; line-height:1.5; margin-top:.2rem; }
+  .shop-tile-must em { font-style:italic; color:var(--charcoal); }
+</style>

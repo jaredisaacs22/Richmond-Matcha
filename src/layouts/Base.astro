@@ -1,0 +1,132 @@
+---
+// src/layouts/Base.astro
+import '../styles/global.css';
+
+const {
+  title = 'RVA Matcha Guide — Best Matcha in Richmond, VA',
+  description = "Richmond's most complete guide to matcha. Eight coffee shops reviewed with menus, ratings, insider tips, and an interactive map.",
+  canonical,
+} = Astro.props;
+
+const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalURL} />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:site_name" content="RVA Matcha" />
+
+  <!-- Favicon placeholder -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Google AdSense — replace with your publisher ID once approved -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
+</head>
+<body>
+
+  <nav class="nav-strip">
+    <div class="nav-inner">
+      <div class="nav-logo-row">
+        <a href="/" class="nav-logo">RVA Matcha</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="/#map">Map</a></li>
+        <li><a href="/#reviews">Reviews</a></li>
+        <li><a href="/shops">All Shops</a></li>
+        <li><a href="/best-matcha-richmond">Best Of</a></li>
+        <li><a href="/blog">Blog</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Easter egg: long-press the nav logo -->
+  <div id="jill-egg" aria-hidden="true" role="status">
+    <span class="egg-leaf">🍵</span>
+    <p class="egg-text">This website is soon to becoming<br><em>Jill's guide to Richmond Matcha</em></p>
+  </div>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="footer">
+    <p class="footer-title">RVA Matcha</p>
+    <p>A curated guide to Richmond's matcha scene</p>
+    <ul class="footer-links">
+      <li><a href="/shops">All Shops</a></li>
+      <li><a href="/best-matcha-richmond">Best Of</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/advertise">Advertise</a></li>
+    </ul>
+    <p class="footer-legal">
+      Reviews quoted on this site are sourced from third-party public platforms including Google, Yelp, TikTok, and local publications, and are attributed to their original source. They are reproduced for editorial and commentary purposes only. RVA Matcha is an independent guide and is not affiliated with, endorsed by, or sponsored by any business, platform, or reviewer referenced herein. Menu items, hours, and pricing may change — please verify current details directly with each shop. RVA Matcha makes no representations as to the accuracy or completeness of any information on this site and accepts no liability for reliance on it.
+    </p>
+  </footer>
+
+
+<style>
+  #jill-egg {
+    position: fixed;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(250,248,245,.98);
+    border: 1.5px solid var(--matcha-light);
+    border-radius: 22px;
+    padding: 1.1rem 2rem 1.2rem;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(45,45,45,.13);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .45s cubic-bezier(.16,1,.3,1), transform .45s cubic-bezier(.16,1,.3,1);
+    z-index: 9999;
+    max-width: 88vw;
+  }
+  #jill-egg.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .egg-leaf { font-size: 1.6rem; display: block; margin-bottom: .4rem; }
+  .egg-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1rem, 3.5vw, 1.2rem);
+    color: var(--charcoal);
+    line-height: 1.55;
+    font-weight: 600;
+  }
+  .egg-text em {
+    color: var(--matcha);
+    font-style: normal;
+  }
+</style>
+
+<script>
+  const logo = document.querySelector('.nav-logo');
+  let pressTimer;
+
+  function showEgg() {
+    const egg = document.getElementById('jill-egg');
+    egg.classList.add('show');
+    setTimeout(() => egg.classList.remove('show'), 4200);
+  }
+
+  logo.addEventListener('mousedown', () => { pressTimer = setTimeout(showEgg, 600); });
+  logo.addEventListener('touchstart', () => { pressTimer = setTimeout(showEgg, 600); }, { passive: true });
+  logo.addEventListener('mouseup',    () => clearTimeout(pressTimer));
+  logo.addEventListener('mouseleave', () => clearTimeout(pressTimer));
+  logo.addEventListener('touchend',   () => clearTimeout(pressTimer));
+  logo.addEventListener('touchmove',  () => clearTimeout(pressTimer), { passive: true });
+</script>
+
+</body>
+</html>
