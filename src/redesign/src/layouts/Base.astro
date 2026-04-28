@@ -1,0 +1,80 @@
+---
+// src/layouts/Base.astro
+import '../styles/global.css';
+
+const {
+  title = 'RVA Matcha Guide — Best Matcha in Richmond, VA',
+  description = "Richmond's most complete guide to matcha. Eleven coffee shops reviewed with menus, ratings, insider tips, and an interactive map.",
+  canonical,
+} = Astro.props;
+
+const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalURL} />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:site_name" content="RVA Matcha" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+
+  <nav class="nav-strip">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">RVA MATCHA</a>
+      <ul class="nav-links">
+        <li><a href="/#map">Map</a></li>
+        <li><a href="/#reviews">Reviews</a></li>
+        <li><a href="/shops">All Shops</a></li>
+        <li><a href="/best-matcha-richmond">Best Of</a></li>
+        <li><a href="/blog">Blog</a></li>
+      </ul>
+      <span class="nav-vol">VOL. 1 · 2025</span>
+      <button class="nav-hamburger" aria-label="Toggle menu" id="nav-toggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="nav-mobile">
+      <ul>
+        <li><a href="/#map">Map</a></li>
+        <li><a href="/#reviews">Reviews</a></li>
+        <li><a href="/shops">All Shops</a></li>
+        <li><a href="/best-matcha-richmond">Best Of</a></li>
+        <li><a href="/blog">Blog</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main><slot /></main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="/" class="footer-logo">RVA MATCHA</a>
+      <p class="footer-tagline">A curated guide to Richmond's matcha scene</p>
+      <ul class="footer-links">
+        <li><a href="/shops">All Shops</a></li>
+        <li><a href="/best-matcha-richmond">Best Of</a></li>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/advertise">Advertise</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('nav-toggle');
+    const mobile = document.getElementById('nav-mobile');
+    toggle?.addEventListener('click', () => mobile?.classList.toggle('open'));
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,169 @@
+---
+// src/pages/best-matcha-richmond.astro
+import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { shops } from '../content/shops.js';
+
+const ranked  = [...shops].filter(Boolean).sort((a, b) => b.rating - a.rating);
+const updated = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+---
+<Base
+  title="Best Matcha Latte in Richmond VA (2025 Guide) — RVA Matcha"
+  description="The definitive guide to the best matcha latte in Richmond, Virginia. We ranked 11 coffee shops by taste, quality, and value — with menus and insider tips."
+>
+  <div class="bestof-page ruled">
+
+    <header class="bestof-header">
+      <p class="section-label">Ranked & reviewed</p>
+      <h1 class="bestof-title">BEST MATCHA<br />IN <span class="bestof-outline">RICHMOND</span></h1>
+      <div class="bestof-meta">
+        <span class="bestof-count">11 SHOPS RANKED</span>
+        <span class="bestof-sep">·</span>
+        <span class="bestof-updated">Updated {updated}</span>
+      </div>
+      <p class="bestof-sub">
+        Richmond's coffee scene has quietly become one of the best in the Mid-Atlantic — and the matcha game has kept pace. Here's where to go, ranked by taste, quality, and experience.
+      </p>
+    </header>
+
+    <AdSlot />
+
+    <div class="bestof-body">
+
+      {ranked.map((shop, i) => (
+        <div class="rank-row">
+          <div class="rank-num">#{i + 1}</div>
+          <div class="rank-content">
+            <div class="rank-header">
+              <div class="rank-title-block">
+                <h2 class="rank-name">
+                  <a href={`/shops/${shop.slug}`}>{shop.name}</a>
+                </h2>
+                <p class="rank-neighborhood">{shop.neighborhood} · {shop.address}</p>
+              </div>
+              <div class="rank-score-box">
+                <div class="rank-score">{shop.rating}</div>
+                <div class="rank-score-label">/ 5</div>
+              </div>
+            </div>
+            <p class="rank-overview">{shop.overview}</p>
+            <div class="rank-must">
+              <span class="rank-must-label">Order this:</span>
+              <span class="rank-must-text">{shop.mustTry}</span>
+            </div>
+            <div class="rank-tags">
+              {shop.tags.map(t => <span class={`tag${t.highlight ? ' hl' : ''}`}>{t.label}</span>)}
+            </div>
+            <a href={`/shops/${shop.slug}`} class="rank-link">Full review →</a>
+          </div>
+        </div>
+      ))}
+
+      <AdSlot />
+
+      <!-- FAQ -->
+      <section class="bestof-faq">
+        <div class="faq-header">
+          <h2 class="faq-title">FREQUENTLY ASKED QUESTIONS</h2>
+          <div class="faq-rule"></div>
+        </div>
+        {[
+          {
+            q: 'What is the best matcha in Richmond, VA?',
+            a: "Afterglow Coffee Cooperative in Scott's Addition consistently earns the top spot for its Pandan Matcha Latte, made with Spirit Tea matcha from Chicago. Keffiyeh Cafe on the South Side is a close second for its Ube Matcha — real ingredients, no shortcuts."
+          },
+          {
+            q: 'Where can I get a matcha lemonade in Richmond?',
+            a: "Grit Coffee in Scott's Addition is the go-to for matcha lemonade in RVA. It's earthy, bright, and not oversweetened — the best version of this drink in the city."
+          },
+          {
+            q: 'Which Richmond coffee shops use the highest quality matcha?',
+            a: 'Afterglow sources from Spirit Tea in Chicago (ceremonial grade). Sefton and Ironclad use natural ingredients without artificial syrups. All shops on this list use real matcha powder, never matcha blends.'
+          },
+          {
+            q: 'Are there matcha shops in Carytown, Richmond?',
+            a: "Yes — Sugar & Twine on W. Cary St is the anchor of the Carytown coffee scene. Their matcha is clean and balanced, and their seasonal fruit biscuits are the best pairing in the city."
+          },
+          {
+            q: "What's the best hidden gem for matcha in Richmond?",
+            a: "Keffiyeh Cafe on the South Side. It's newer, it's small, and the owner is a genuine matcha enthusiast. The Ube Matcha Latte is unlike anything else in RVA."
+          },
+        ].map(({ q, a }) => (
+          <div class="faq-item">
+            <h3 class="faq-q">{q}</h3>
+            <p class="faq-a">{a}</p>
+          </div>
+        ))}
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .bestof-page { max-width: 860px; margin: 0 auto; padding: 5rem 2rem 7rem; background-color: var(--paper); }
+
+  .bestof-header { margin-bottom: 3rem; }
+  .bestof-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 7rem); line-height: 0.88;
+    color: var(--ink); letter-spacing: 0.03em; margin-bottom: 20px;
+  }
+  .bestof-outline {
+    -webkit-text-stroke: 2px var(--matcha); color: transparent;
+  }
+  .bestof-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .bestof-count { font-family: var(--font-display); font-size: 0.9rem; letter-spacing: 0.22em; color: var(--matcha); }
+  .bestof-sep { color: var(--ink-light); }
+  .bestof-updated { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.08em; }
+  .bestof-sub { font-size: 0.95rem; line-height: 1.8; color: var(--ink-light); font-weight: 300; max-width: 600px; }
+
+  /* RANK ROWS */
+  .bestof-body {}
+  .rank-row {
+    display: flex; gap: 2rem;
+    padding: 2.2rem 0; border-bottom: 2px solid var(--ink);
+  }
+  .rank-num {
+    font-family: var(--font-display); font-size: 3.5rem; line-height: 1;
+    color: rgba(26,26,24,0.12); flex-shrink: 0; width: 3.5rem;
+  }
+  .rank-content { flex: 1; }
+  .rank-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.8rem; }
+  .rank-title-block { flex: 1; }
+  .rank-name { font-family: var(--font-display); font-size: 1.9rem; letter-spacing: 0.03em; color: var(--ink); line-height: 1; }
+  .rank-name a { color: inherit; text-decoration: none; transition: color .2s; }
+  .rank-name a:hover { color: var(--matcha); }
+  .rank-neighborhood { font-size: 0.7rem; color: var(--ink-light); font-weight: 300; margin-top: 0.3rem; }
+  .rank-score-box { text-align: right; flex-shrink: 0; }
+  .rank-score { font-family: var(--font-display); font-size: 3rem; color: var(--matcha); line-height: 1; }
+  .rank-score-label { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.1em; }
+  .rank-overview { font-size: 0.88rem; color: var(--ink-light); line-height: 1.75; font-weight: 300; margin-bottom: 0.9rem; }
+  .rank-must { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; align-items: baseline; }
+  .rank-must-label { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--ink); }
+  .rank-must-text { font-family: var(--font-serif); font-style: italic; font-size: 0.88rem; color: var(--ink-light); }
+  .rank-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.9rem; }
+  .rank-link {
+    font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--matcha); text-decoration: none; font-weight: 600;
+  }
+  .rank-link:hover { text-decoration: underline; }
+
+  /* FAQ */
+  .bestof-faq { margin-top: 3.5rem; }
+  .faq-header { margin-bottom: 2rem; }
+  .faq-title {
+    font-family: var(--font-display); font-size: 2.2rem;
+    letter-spacing: 0.05em; color: var(--ink); margin-bottom: 10px;
+  }
+  .faq-rule { height: 2px; background: var(--ink); }
+  .faq-item { margin-bottom: 1.8rem; padding-bottom: 1.8rem; border-bottom: 1px solid rgba(26,26,24,0.1); }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-q { font-family: var(--font-display); font-size: 1.2rem; letter-spacing: 0.03em; color: var(--ink); margin-bottom: 0.5rem; }
+  .faq-a { font-size: 0.88rem; color: var(--ink-light); font-weight: 300; line-height: 1.8; }
+
+  @media(max-width: 600px) {
+    .rank-row { flex-direction: column; gap: 0.8rem; }
+    .rank-header { flex-direction: column; }
+    .rank-num { font-size: 2.4rem; }
+  }
+</style>

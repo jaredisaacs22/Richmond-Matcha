@@ -1,0 +1,465 @@
+---
+// src/pages/index.astro
+import Base from '../layouts/Base.astro';
+import ShopCard from '../components/ShopCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { shops } from '../content/shops.js';
+---
+<Base>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero ruled">
+    <div class="hero-grid">
+
+      <div class="hero-left">
+        <p class="hero-vol">Vol. 1 · Richmond, Virginia</p>
+        <h1 class="hero-title">
+          RICH<br />
+          MOND<br />
+          <span class="hero-title-outline">MATCHA</span>
+        </h1>
+        <div class="hero-rule">
+          <div class="rule-line"></div>
+          <span class="rule-badge">11 SHOPS REVIEWED</span>
+          <div class="rule-line"></div>
+        </div>
+        <p class="hero-sub">
+          A personal guide to Richmond's best matcha — from a worker-owned coop in Scott's Addition to a Yemeni coffee house in Short Pump. Reviewed, ranked, with insider tips you won't find anywhere else.
+        </p>
+        <div class="hero-ctas">
+          <a href="#reviews" class="cta-primary">Read the Guide</a>
+          <a href="#map" class="cta-secondary">See the Map</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-collage">
+          <div class="collage-img c1">
+            <img src="/images/verve-cherry-vanilla-matcha.jpg" alt="Verve Cherry Vanilla Matcha" />
+          </div>
+          <div class="collage-img c2">
+            <img src="/images/blanchards-matcha.jpg" alt="Blanchard's Matcha" style="object-position:50% 38%" />
+          </div>
+          <div class="collage-img c3">
+            <img src="/images/qahwah-matcha.jpg" alt="Qahwah House Matcha" style="object-position:50% 60%" />
+          </div>
+          <div class="collage-img c4">
+            <img src="/images/afterglow-matcha.jpg" alt="Afterglow Matcha" style="object-position:50% 85%" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <a href="#map" class="hero-scroll" aria-label="Scroll down">
+      <span>Explore</span>
+      <div class="scroll-line"><div class="scroll-pulse"></div></div>
+    </a>
+  </section>
+
+  <!-- ══ AUTHOR NOTE ══ -->
+  <section class="author-note">
+    <div class="author-inner">
+      <div class="author-left">
+        <div class="author-heading">FROM THE<br />AUTHOR</div>
+        <div class="author-rule"></div>
+        <div class="author-byline">
+          <div class="author-avatar">J</div>
+          <div>
+            <div class="author-name">Jill</div>
+            <div class="author-loc">Richmond, VA</div>
+          </div>
+        </div>
+      </div>
+      <div class="author-right">
+        <p class="author-quote">
+          "I started drinking matcha because I was tired of the jitters. I kept drinking it because Richmond's coffee shops turned it into something special — something worth mapping, neighborhood by neighborhood."
+        </p>
+        <p class="author-body">
+          This isn't a sponsored listicle. Every shop on this list has been visited multiple times, ordered blind, and tipped generously. I live here. These are my real recommendations to friends who ask.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MAP ══ -->
+  <section class="map-section" id="map">
+    <div class="map-inner">
+      <p class="section-label">Find your spot</p>
+      <h2 class="section-title">Across the City</h2>
+      <div class="map-wrapper">
+        <svg viewBox="0 0 900 460" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ruled lines -->
+          {Array.from({length:17},(_,i)=>(
+            <line x1="0" y1={i*28} x2="900" y2={i*28} stroke="#1A1A18" stroke-width="0.4" opacity="0.07"/>
+          ))}
+          <!-- James River -->
+          <path fill="rgba(74,122,58,0.14)" d="M0 370 Q120 350 240 368 Q360 388 480 362 Q600 338 720 358 Q810 372 900 360 L900 420 Q810 435 720 425 Q600 408 480 422 Q360 438 240 425 Q120 415 0 430 Z"/>
+          <!-- Roads -->
+          <line x1="0" y1="195" x2="900" y2="203" stroke="#1A1A18" stroke-width="2.2" opacity="0.12"/>
+          <line x1="0" y1="240" x2="900" y2="240" stroke="#1A1A18" stroke-width="2.2" opacity="0.12"/>
+          <line x1="438" y1="0" x2="428" y2="460" stroke="#1A1A18" stroke-width="2.2" opacity="0.12"/>
+          <line x1="0" y1="148" x2="900" y2="155" stroke="#1A1A18" stroke-width="1.2" opacity="0.06"/>
+          <line x1="0" y1="290" x2="900" y2="296" stroke="#1A1A18" stroke-width="1.2" opacity="0.06"/>
+          <!-- Neighborhood labels -->
+          <text x="140" y="132" font-family="'Bebas Neue',sans-serif" font-size="11" fill="#1A1A18" opacity="0.18" letter-spacing="0.2em">THE FAN</text>
+          <text x="320" y="132" font-family="'Bebas Neue',sans-serif" font-size="11" fill="#1A1A18" opacity="0.18" letter-spacing="0.2em">SCOTT'S ADDITION</text>
+          <text x="570" y="132" font-family="'Bebas Neue',sans-serif" font-size="11" fill="#1A1A18" opacity="0.18" letter-spacing="0.2em">DOWNTOWN</text>
+          <text x="168" y="262" font-family="'Bebas Neue',sans-serif" font-size="11" fill="#1A1A18" opacity="0.18" letter-spacing="0.2em">CARYTOWN</text>
+          <text x="678" y="262" font-family="'Bebas Neue',sans-serif" font-size="11" fill="#1A1A18" opacity="0.18" letter-spacing="0.2em">CHURCH HILL</text>
+          <text x="68" y="316" font-family="'Bebas Neue',sans-serif" font-size="11" fill="#1A1A18" opacity="0.18" letter-spacing="0.2em">SOUTH SIDE</text>
+          <text x="375" y="392" font-family="'Bebas Neue',sans-serif" font-size="10" fill="#1A1A18" opacity="0.14" letter-spacing="0.25em">JAMES RIVER</text>
+        </svg>
+        {shops.filter(Boolean).map(shop => (
+          <div
+            class="pin"
+            style={`left:${shop.mapLeft};top:${shop.mapTop}`}
+            data-target={shop.id}
+            id={`pin-${shop.id}`}
+          >
+            <div class="pin-dot"></div>
+            <span class="pin-name">{shop.shortName}</span>
+          </div>
+        ))}
+        <div class="map-legend"><span class="legend-dot"></span>Click a pin to jump to its review</div>
+      </div>
+    </div>
+  </section>
+
+  <AdSlot />
+
+  <!-- ══ REVIEWS ══ -->
+  <section class="reviews-section" id="reviews">
+    <div class="reviews-header">
+      <p class="section-label">The reviews</p>
+      <div class="reviews-title-row">
+        <h2 class="section-title" style="margin-bottom:0">Eleven Worth Knowing</h2>
+        <span class="reviews-count">11 SHOPS</span>
+      </div>
+      <div class="reviews-rule"></div>
+    </div>
+    {shops.filter(Boolean).map((shop, i) => <ShopCard shop={shop} index={i} />)}
+  </section>
+
+  <!-- ══ CARYTOWN ══ -->
+  <section class="carytown-section">
+    <div class="carytown-badge">NEIGHBORHOOD SPOTLIGHT</div>
+    <div class="carytown-grid">
+      <div class="carytown-left">
+        <div class="carytown-title">CARY<br />TOWN</div>
+        <div class="carytown-sub">W. Cary Street · Richmond's most walkable mile</div>
+        <div class="carytown-stats">
+          {[['3','Matcha Shops'],['12+','Murals Nearby'],['1 mi','Walkable Strip']].map(([n,l])=>(
+            <div class="cstat">
+              <div class="cstat-num">{n}</div>
+              <div class="cstat-label">{l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="carytown-right">
+        <p class="carytown-body">
+          Carytown is Richmond's most eclectic mile — vintage shops, local art galleries, and people who know every shop owner by name. It's also home to <strong>Sugar & Twine</strong>, where a matcha latte with a seasonal fruit biscuit is one of the purest Richmond mornings you can have.
+        </p>
+        <p class="carytown-body">
+          Walk west from Sugar & Twine and you'll hit the mural corridor — local artists have transformed the back walls along W. Cary into a rotating outdoor gallery. Best matcha-plus-mural walk in the city.
+        </p>
+        <a href="/shops/sugar-twine" class="carytown-link">Read the Sugar & Twine review →</a>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  /* HERO */
+  .hero {
+    background-color: var(--paper);
+    position: relative; overflow: hidden;
+    padding: 0;
+  }
+  .hero-grid {
+    max-width: 1240px; margin: 0 auto;
+    display: grid; grid-template-columns: 52% 48%;
+    min-height: calc(100vh - 68px);
+  }
+  .hero-left {
+    padding: 80px 60px 80px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+    border-right: 3px solid var(--ink);
+  }
+  .hero-vol {
+    font-size: 0.6rem; letter-spacing: 0.42em; text-transform: uppercase;
+    color: var(--matcha); font-weight: 600; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-vol::before { content:''; display:inline-block; width:28px; height:1px; background:var(--matcha); }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 11vw, 10rem);
+    line-height: 0.87; letter-spacing: 0.02em;
+    color: var(--ink); margin-bottom: 24px;
+  }
+  .hero-title-outline {
+    -webkit-text-stroke: 3px var(--matcha);
+    color: transparent;
+  }
+  .hero-rule {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 28px;
+  }
+  .rule-line { flex: 1; height: 2px; background: var(--ink); }
+  .rule-badge {
+    font-family: var(--font-display); font-size: 0.95rem;
+    letter-spacing: 0.22em; color: var(--saffron);
+    background: var(--ink); padding: 5px 16px; white-space: nowrap;
+  }
+  .hero-sub {
+    font-size: 0.95rem; line-height: 1.85;
+    color: rgba(26,26,24,0.6); max-width: 500px;
+    font-weight: 300; margin-bottom: 36px;
+  }
+  .hero-ctas { display: flex; gap: 0; }
+  .cta-primary {
+    background: var(--ink); color: var(--paper);
+    font-family: var(--font-display); font-size: 1.1rem;
+    letter-spacing: 0.15em; text-decoration: none;
+    padding: 14px 32px; transition: background .2s;
+  }
+  .cta-primary:hover { background: var(--matcha); }
+  .cta-secondary {
+    background: transparent; color: var(--ink);
+    font-family: var(--font-display); font-size: 1.1rem;
+    letter-spacing: 0.15em; text-decoration: none;
+    padding: 14px 32px; border: 2px solid var(--ink); border-left: none;
+    transition: background .2s, color .2s;
+  }
+  .cta-secondary:hover { background: var(--ink); color: var(--paper); }
+
+  .hero-right {
+    padding: 60px 80px 60px 40px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-collage {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; width: 100%;
+  }
+  .collage-img {
+    overflow: hidden;
+    border: 3px solid var(--ink);
+    aspect-ratio: 1;
+  }
+  .collage-img img {
+    width: 100%; height: 100%;
+    object-fit: contain; background: var(--paper);
+    display: block;
+  }
+  .c1 { transform: rotate(-1.5deg); box-shadow: 4px 4px 0 var(--ink); }
+  .c2 { transform: rotate(1.2deg); margin-top: 20px; box-shadow: 4px 4px 0 var(--ink); }
+  .c3 { transform: rotate(0.8deg); margin-top: -12px; box-shadow: 4px 4px 0 var(--ink); }
+  .c4 { transform: rotate(-0.8deg); margin-top: 6px; box-shadow: 4px 4px 0 var(--ink); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    text-decoration: none;
+  }
+  .hero-scroll span {
+    font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--ink-light);
+  }
+  .scroll-line {
+    width: 1px; height: 44px; background: var(--ink-light);
+    position: relative; overflow: hidden;
+  }
+  .scroll-pulse {
+    position: absolute; top: -100%; width: 100%; height: 100%;
+    background: var(--matcha); animation: scrollPulse 2s ease infinite;
+  }
+
+  /* AUTHOR NOTE */
+  .author-note { background: var(--ink); padding: 72px 2rem; }
+  .author-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 280px 1fr; gap: 80px; align-items: center;
+  }
+  .author-heading {
+    font-family: var(--font-display); font-size: 3.2rem;
+    color: var(--paper); letter-spacing: 0.04em; line-height: 0.9;
+    margin-bottom: 16px;
+  }
+  .author-rule { width: 48px; height: 3px; background: var(--matcha); margin-bottom: 20px; }
+  .author-byline { display: flex; align-items: center; gap: 14px; }
+  .author-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--matcha); display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 26px; color: var(--paper); flex-shrink: 0;
+  }
+  .author-name { font-size: 13px; color: var(--paper); font-weight: 500; }
+  .author-loc {
+    font-size: 10px; color: rgba(245,240,232,0.35);
+    letter-spacing: 0.15em; text-transform: uppercase; margin-top: 2px;
+  }
+  .author-quote {
+    font-family: var(--font-serif); font-style: italic; font-weight: 300;
+    font-size: 1.3rem; line-height: 1.7;
+    color: rgba(245,240,232,0.88); margin-bottom: 18px;
+  }
+  .author-body {
+    font-size: 0.88rem; line-height: 1.85;
+    color: rgba(245,240,232,0.42); font-weight: 300;
+  }
+
+  /* MAP */
+  .map-section { padding: 5rem 2rem; background: var(--paper); }
+  .map-inner { max-width: 1100px; margin: 0 auto; }
+  .map-wrapper {
+    position: relative; width: 100%;
+    border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+    background: var(--paper); overflow: hidden;
+  }
+  .map-wrapper svg { display: block; width: 100%; height: auto; }
+
+  /* Pins */
+  .pin {
+    position: absolute; display: flex; align-items: center; gap: 5px;
+    cursor: pointer; z-index: 5; transform: translate(-7px,-7px);
+    user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  .pin-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--ink); border: 2.5px solid var(--paper);
+    box-shadow: 0 1px 5px rgba(0,0,0,.2); flex-shrink: 0;
+    transition: transform .25s cubic-bezier(.34,1.56,.64,1), background .2s;
+    position: relative;
+  }
+  .pin-dot::after {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    transform: translate(-50%,-50%);
+    opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .pin-name {
+    font-family: var(--font-display); font-size: 10px; letter-spacing: 0.06em;
+    color: var(--ink); white-space: nowrap;
+    background: rgba(245,240,232,0.92); padding: 3px 7px;
+    border: 1px solid rgba(26,26,24,0.15);
+  }
+  .pin:hover .pin-dot, .pin.active .pin-dot { transform: scale(1.3); background: var(--matcha); }
+  .pin.active .pin-dot::after { opacity: 1; border-color: var(--matcha); animation: pulse 1.5s ease-out infinite; }
+  .pin.active .pin-name { background: var(--matcha-pale); color: var(--matcha); font-weight: 600; }
+  .map-legend {
+    position: absolute; bottom: 0.9rem; left: 0.9rem;
+    background: rgba(245,240,232,0.94); padding: 6px 12px;
+    font-size: 0.58rem; color: var(--ink-light); letter-spacing: 0.08em;
+    border: 1px solid rgba(26,26,24,0.1);
+    display: flex; align-items: center; gap: 6px; z-index: 10;
+  }
+  .legend-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--ink); flex-shrink: 0;
+  }
+
+  /* REVIEWS */
+  .reviews-section { padding: 5rem 2rem 6rem; max-width: 1100px; margin: 0 auto; }
+  .reviews-header { margin-bottom: 3rem; }
+  .reviews-title-row {
+    display: flex; align-items: baseline; gap: 20px; margin-bottom: 12px;
+  }
+  .reviews-count {
+    font-family: var(--font-display); font-size: 1rem;
+    letter-spacing: 0.22em; color: var(--matcha);
+  }
+  .reviews-rule { height: 2px; background: var(--ink); }
+
+  /* CARYTOWN */
+  .carytown-section {
+    background: var(--saffron); padding: 72px 2rem;
+    position: relative; border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink);
+  }
+  .carytown-badge {
+    font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.4em;
+    color: rgba(26,26,24,0.45); margin-bottom: 32px;
+    max-width: 1100px; margin-left: auto; margin-right: auto;
+  }
+  .carytown-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 320px 1fr; gap: 64px;
+    align-items: start;
+  }
+  .carytown-title {
+    font-family: var(--font-display); font-size: clamp(5rem, 8vw, 8rem);
+    line-height: 0.85; letter-spacing: 0.03em;
+    color: var(--ink); margin-bottom: 16px;
+  }
+  .carytown-sub {
+    font-size: 0.78rem; color: rgba(26,26,24,0.5);
+    letter-spacing: 0.1em; margin-bottom: 28px;
+  }
+  .carytown-stats { display: flex; gap: 32px; }
+  .cstat { border-top: 2px solid var(--ink); padding-top: 10px; }
+  .cstat-num { font-family: var(--font-display); font-size: 2.4rem; line-height: 1; }
+  .cstat-label { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.45; margin-top: 2px; }
+  .carytown-body { font-size: 0.95rem; line-height: 1.9; color: rgba(26,26,24,0.65); font-weight: 300; margin-bottom: 20px; }
+  .carytown-link {
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--ink); font-weight: 600; text-decoration: none;
+  }
+  .carytown-link:hover { text-decoration: underline; }
+
+  /* RESPONSIVE */
+  @media(max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { border-right: none; border-bottom: 3px solid var(--ink); padding: 60px 2rem 48px; }
+    .hero-title { font-size: clamp(4rem, 15vw, 7rem); }
+    .hero-right { padding: 40px 2rem; }
+    .author-inner { grid-template-columns: 1fr; gap: 36px; }
+    .carytown-grid { grid-template-columns: 1fr; gap: 36px; }
+  }
+  @media(max-width: 480px) {
+    .hero-ctas { flex-direction: column; }
+    .cta-secondary { border-left: 2px solid var(--ink); margin-top: -2px; }
+    .hero-collage { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .pin-name { display: none; }
+  }
+</style>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.card-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      const card = this.closest('.review-card');
+      card.querySelectorAll('.card-tab').forEach(t => t.classList.remove('active'));
+      card.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      this.classList.add('active');
+      card.querySelector(`[data-panel="${this.dataset.tab}"]`).classList.add('active');
+    });
+  });
+
+  // Pin click → scroll to card
+  document.querySelectorAll('.pin').forEach(pin => {
+    pin.addEventListener('click', function() {
+      document.querySelectorAll('.pin').forEach(p => p.classList.remove('active'));
+      this.classList.add('active');
+      const card = document.getElementById(this.dataset.target);
+      if (card) { window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 88, behavior: 'smooth' }); }
+    });
+  });
+
+  // Fade-in cards on scroll
+  const cardObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.review-card').forEach(c => cardObs.observe(c));
+
+  // Highlight pin as card scrolls into view
+  const pinObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll('.pin').forEach(p => p.classList.remove('active'));
+        const pin = document.getElementById('pin-' + e.target.id);
+        if (pin) pin.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.review-card[id]').forEach(el => pinObs.observe(el));
+</script>

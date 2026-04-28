@@ -1,0 +1,154 @@
+---
+// src/pages/advertise.astro
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Advertise on RVA Matcha"
+  description="Reach Richmond's matcha and coffee audience. Sponsorship and featured listing opportunities on RVA Matcha."
+>
+  <div class="adv-page ruled">
+
+    <div class="adv-header">
+      <p class="section-label">Work with us</p>
+      <h1 class="adv-title">ADVERTISE</h1>
+      <div class="adv-rule"></div>
+      <p class="adv-sub">Reach Richmond locals actively looking for their next matcha spot. Simple, transparent pricing. No algorithms — just a trusted local guide.</p>
+    </div>
+
+    <div class="adv-grid">
+      {[
+        {
+          tier: 'Featured Listing',
+          price: '$75',
+          period: '/month',
+          items: ['Featured badge on your shop card','Priority placement in ranked lists','Link to your website or menu','Cancel anytime'],
+          highlight: false,
+        },
+        {
+          tier: 'Shop Spotlight',
+          price: '$150',
+          period: 'one-time',
+          items: ['Dedicated blog post written for your shop','Published on /blog and shared socially','Permanent backlink from high-ranking page','Photo gallery section'],
+          highlight: true,
+        },
+        {
+          tier: 'Banner Ad',
+          price: '$50',
+          period: '/month',
+          items: ['Display ad slot between review cards','Your creative or we design it','Geo-targeted to Richmond visitors','Monthly impression report'],
+          highlight: false,
+        },
+      ].map(({ tier, price, period, items, highlight }) => (
+        <div class={`adv-card${highlight ? ' adv-card--hl' : ''}`}>
+          <div class="adv-tier">{tier.toUpperCase()}</div>
+          <div class="adv-price">
+            {price}<span class="adv-period">{period}</span>
+          </div>
+          <div class="adv-divider"></div>
+          <ul class="adv-list">
+            {items.map(item => <li>{item}</li>)}
+          </ul>
+          <a href={`mailto:hello@rvamatcha.com?subject=${tier}`} class={`adv-cta${highlight ? ' adv-cta--hl' : ''}`}>
+            GET STARTED
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <div class="adv-note">
+      Questions? Email <a href="mailto:hello@rvamatcha.com">hello@rvamatcha.com</a> — we respond within 24 hours.
+    </div>
+
+    <!-- AUDIENCE STATS -->
+    <div class="adv-stats">
+      <div class="adv-stats-title">WHY ADVERTISE HERE</div>
+      <div class="adv-stats-grid">
+        {[
+          ['Local', 'Readers are Richmond-based and actively searching for coffee'],
+          ['Intent', 'Visitors are in decision-making mode — not just browsing'],
+          ['Trust', 'Honest, non-sponsored reviews build reader credibility'],
+        ].map(([label, desc]) => (
+          <div class="adv-stat">
+            <div class="adv-stat-label">{label.toUpperCase()}</div>
+            <p class="adv-stat-desc">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</Base>
+
+<style>
+  .adv-page { max-width: 1000px; margin: 0 auto; padding: 5rem 2rem 7rem; background-color: var(--paper); }
+
+  .adv-header { margin-bottom: 3.5rem; }
+  .adv-title {
+    font-family: var(--font-display); font-size: clamp(3.5rem, 8vw, 7rem);
+    color: var(--ink); line-height: 0.9; letter-spacing: 0.03em; margin-bottom: 12px;
+  }
+  .adv-rule { height: 2px; background: var(--ink); margin-bottom: 20px; }
+  .adv-sub { font-size: 0.95rem; color: var(--ink-light); font-weight: 300; max-width: 560px; line-height: 1.8; }
+
+  .adv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 2.5rem; }
+
+  .adv-card {
+    background: var(--warm-white); border: 2px solid var(--ink);
+    padding: 2rem; display: flex; flex-direction: column; gap: 0.9rem;
+  }
+  .adv-card--hl { background: var(--ink); color: var(--paper); }
+
+  .adv-tier {
+    font-family: var(--font-display); font-size: 0.85rem;
+    letter-spacing: 0.25em; color: var(--matcha);
+  }
+  .adv-card--hl .adv-tier { color: var(--saffron); }
+
+  .adv-price {
+    font-family: var(--font-display); font-size: 3.2rem; line-height: 1;
+    color: var(--ink);
+  }
+  .adv-card--hl .adv-price { color: var(--paper); }
+  .adv-period { font-family: var(--font-sans); font-size: 0.85rem; color: var(--ink-light); margin-left: 4px; font-weight: 300; }
+  .adv-card--hl .adv-period { color: rgba(245,240,232,0.45); }
+
+  .adv-divider { height: 2px; background: var(--ink); }
+  .adv-card--hl .adv-divider { background: rgba(245,240,232,0.15); }
+
+  .adv-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; flex: 1; }
+  .adv-list li { font-size: 0.82rem; color: var(--ink-light); font-weight: 300; padding-left: 1.1rem; position: relative; }
+  .adv-list li::before { content: '—'; position: absolute; left: 0; color: var(--matcha); font-weight: 600; }
+  .adv-card--hl .adv-list li { color: rgba(245,240,232,0.6); }
+  .adv-card--hl .adv-list li::before { color: var(--saffron); }
+
+  .adv-cta {
+    display: block; padding: 12px 20px; text-align: center;
+    background: var(--ink); color: var(--paper);
+    font-family: var(--font-display); font-size: 1rem;
+    letter-spacing: 0.18em; text-decoration: none;
+    transition: background .2s;
+  }
+  .adv-cta:hover { background: var(--matcha); }
+  .adv-cta--hl { background: var(--paper); color: var(--ink); }
+  .adv-cta--hl:hover { background: var(--saffron); color: var(--ink); }
+
+  .adv-note { font-size: 0.82rem; color: var(--ink-light); font-weight: 300; margin-bottom: 4rem; }
+  .adv-note a { color: var(--matcha); text-decoration: none; font-weight: 500; }
+  .adv-note a:hover { text-decoration: underline; }
+
+  /* AUDIENCE STATS */
+  .adv-stats { border-top: 2px solid var(--ink); padding-top: 3rem; }
+  .adv-stats-title {
+    font-family: var(--font-display); font-size: 1.8rem;
+    letter-spacing: 0.05em; color: var(--ink); margin-bottom: 2rem;
+  }
+  .adv-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .adv-stat { border-top: 2px solid var(--ink); padding-top: 16px; }
+  .adv-stat-label { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 0.05em; color: var(--matcha); margin-bottom: 8px; }
+  .adv-stat-desc { font-size: 0.82rem; color: var(--ink-light); font-weight: 300; line-height: 1.7; }
+
+  @media(max-width: 600px) {
+    .adv-stats-grid { grid-template-columns: 1fr; }
+    .adv-grid { grid-template-columns: 1fr; }
+  }
+</style>
